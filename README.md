@@ -19,26 +19,104 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 
 ## PROGRAM
 
-<img width="505" height="264" alt="Screenshot 2026-12-04 162412" src="https://github.com/user-attachments/assets/1f10f738-66c2-42ee-a3fd-a0a40369fde8" />
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+<title>Area of Surface</title>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<style type="text/css">
+body {
+    background-color: #00ff11;
+}
+.edge {
+    width: 100%;
+    padding-top: 250px;
+    text-align: center;
+}
+.box {
+    display: inline-block;
+    border: thick dashed #ffffff;
+    width: 500px;
+    min-height: 300px;
+    font-size: 20px;
+    background-color: rgb(23, 53, 222);
+}
+.formelt {
+    color: rgb(9, 10, 11);
+    text-align: center;
+    margin-top: 7px;
+    margin-bottom: 6px;
+}
+h1 {
+    color: rgb(227, 176, 11);
+    padding-top: 20px;
+}
 
-<img width="605" height="243" alt="Screenshot 2026-12-04 162420" src="https://github.com/user-attachments/assets/91113f9d-0976-42c1-b3bf-5f14b3ffcae1" />
+</style>
+</head>
+<body>
+<div class="edge">
+    <div class="box">
+        <h1>Surface area of a Right Cylinder</h1>
+   <form method="POST">
+            {% csrf_token %}
+            <div class="formelt">
+                Radius: <input type="text" name="radius" value="{{r}}">m<br/>
+            </div>
+            <div class="formelt">
+                Height: <input type="text" name="height" value="{{h}}">m<br/>
+            </div>
+            <div class="formelt">
+                <input type="submit" value="Calculate"><br/>
+            </div>
+            <div class="formelt">
+                Area: <input type="text" name="area" value="{{area}}">m<sup>2</sup><br/>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
+from django.shortcuts import render
+from django.shortcuts import render
 
-<img width="475" height="163" alt="Screenshot 2026-12-04 162438" src="https://github.com/user-attachments/assets/e739e8ed-f443-4508-af16-fe558f4be6cb" />
-
-
-<img width="525" height="506" alt="Screenshot 2026-12-04 164943" src="https://github.com/user-attachments/assets/8b5ada9d-227b-48cd-9c42-e4264d218a58" />
-
-<img width="402" height="441" alt="Screenshot 2026-12-04 164952" src="https://github.com/user-attachments/assets/2ea46460-8c34-490f-b9f9-029a35e8135c" />
-
-<img width="723" height="440" alt="Screenshot 2026-12-04 165005" src="https://github.com/user-attachments/assets/f4d06dd2-a865-4c35-8980-9ce18433fb69" />
-
-<img width="708" height="355" alt="Screenshot 2026-12-04 165013" src="https://github.com/user-attachments/assets/f656f7e6-1d69-4b7b-89d7-ad6308fd5622" />
-
-
+def surfacearea(request):
+    context = {}
+    context['area'] = "0"
+    context['r'] = "0"
+    context['h'] = "0"
+    
+    if request.method == 'POST':
+        print("POST method is used")
+        
+        print('request.POST:', request.POST)
+        
+        r = request.POST.get('radius', '0') 
+        h = request.POST.get('height', '0') 
+        print('radius =', r)
+        print('height =', h)
+        
+        area = 2 * 3.14 * int(r) * int(h) + 2*3.14*int(r)*int(r)
+        context['area'] = area
+        context['r'] = r
+        context['h'] = h
+        print('Area =', area)
+    
+    return render(request, 'math.html', context)
+from django.contrib import admin
+from django.urls import path
+from mathapp import views
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('areaofsurface/',views.surfacearea,name="areaofsurface"),
+    path('',views.surfacearea,name="areaofsurfaceroot")
+]
 
 ## OUTPUT
 
-<img width="1057" height="611" alt="Screenshot 2026-12-04 162028" src="https://github.com/user-attachments/assets/ccac98a3-8aff-4ca1-93a8-17b6c6219d0b" />
+<img width="1600" height="796" alt="OO9" src="https://github.com/user-attachments/assets/f560cdbf-c6c7-42b3-b961-3fc1511da484" />
 
 
 ## RESULT
